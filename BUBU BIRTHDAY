@@ -1,0 +1,898 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#160f27">
+<title>A Little Surprise for Gogi Bogi ♡</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
+
+:root {
+  --pink: #ff9fbd;
+  --rose: #ffd6e2;
+  --gold: #f6dba8;
+  --cream: #fff8f5;
+  --muted: #d9c5d7;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--cream);
+  font-family: 'DM Sans', sans-serif;
+  background:
+    radial-gradient(ellipse at 12% 15%, #a44d7950, transparent 35%),
+    radial-gradient(ellipse at 88% 55%, #70539b45, transparent 38%),
+    linear-gradient(145deg, #160f27, #35203e 55%, #1b122c);
+  overflow-x: hidden;
+}
+
+body:before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .23;
+  background-image: radial-gradient(#fff 1px, transparent 1px);
+  background-size: 43px 43px;
+}
+
+.aurora {
+  position: fixed;
+  inset: -20%;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(
+    ellipse at 50% 50%,
+    #ff9fbd12,
+    transparent 55%
+  );
+  filter: blur(25px);
+  animation: aurora 12s ease-in-out infinite alternate;
+}
+
+@keyframes aurora {
+  to {
+    transform: translate(6%, 4%) scale(1.2);
+  }
+}
+
+.wrap {
+  position: relative;
+  z-index: 1;
+  width: min(760px, calc(100% - 30px));
+  margin: auto;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 2px;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+
+.progress {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ffffff35;
+  transition: .4s;
+}
+
+.dot.active {
+  width: 22px;
+  border-radius: 9px;
+  background: var(--pink);
+}
+
+main {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: 20px 0 50px;
+}
+
+.page {
+  display: none;
+  width: 100%;
+  text-align: center;
+  animation: enter .8s ease both;
+}
+
+.page.active {
+  display: block;
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(22px) scale(.985);
+    filter: blur(5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+}
+
+.kicker {
+  font-size: 10px;
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 700;
+}
+
+h1, h2 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 500;
+}
+
+h1 {
+  font-size: clamp(3.2rem, 10vw, 6.7rem);
+  line-height: .98;
+  letter-spacing: -.045em;
+  margin: 20px 0 14px;
+}
+
+h1 em {
+  display: block;
+  color: var(--pink);
+  font-weight: 500;
+}
+
+h2 {
+  font-size: clamp(2.2rem, 7vw, 4rem);
+  line-height: 1.08;
+  margin: 17px 0;
+  color: #ffeaf0;
+}
+
+p {
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+.script {
+  font: clamp(2.2rem, 7vw, 3.4rem) 'Great Vibes', cursive;
+  color: var(--pink);
+  margin: 8px 0;
+}
+
+.card {
+  border: 1px solid #ffd4e52b;
+  background: linear-gradient(145deg, #ffffff14, #ffffff07);
+  box-shadow: 0 25px 80px #08051155;
+  backdrop-filter: blur(13px);
+  border-radius: 28px;
+  padding: clamp(25px, 6vw, 48px);
+}
+
+.btn {
+  border: 0;
+  border-radius: 99px;
+  padding: 15px 25px;
+  background: linear-gradient(105deg, #ff9fbd, #ffd6e2);
+  color: #40223b;
+  font: 700 11px 'DM Sans', sans-serif;
+  letter-spacing: .08em;
+  cursor: pointer;
+  box-shadow: 0 8px 28px #ff91b733;
+  transition: .2s;
+  margin-top: 17px;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 32px #ff91b755;
+}
+
+.btn:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 4px;
+}
+
+.small {
+  font-size: 12px;
+  max-width: 480px;
+  margin: 10px auto 24px;
+}
+
+.big-heart {
+  font-size: 48px;
+  display: inline-block;
+  color: var(--pink);
+  filter: drop-shadow(0 0 20px #ff91b777);
+  animation: beat 1.5s infinite;
+}
+
+@keyframes beat {
+  0%, 100% { transform: scale(1); }
+  15% { transform: scale(1.18); }
+  30% { transform: scale(1); }
+  45% { transform: scale(1.1); }
+}
+
+.orbit {
+  width: 170px;
+  height: 170px;
+  border: 1px solid #ffd5e54a;
+  border-radius: 50%;
+  margin: 28px auto;
+  display: grid;
+  place-items: center;
+  position: relative;
+  box-shadow: 0 0 65px #ff9fbd15;
+}
+
+.orbit:before, .orbit:after {
+  content: "";
+  position: absolute;
+  border: 1px solid #f6dba833;
+  border-radius: 50%;
+  inset: 13px;
+  animation: spin 16s linear infinite;
+}
+
+.orbit:after {
+  inset: -10px;
+  border-style: dashed;
+  animation-direction: reverse;
+  animation-duration: 28s;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.orbit span {
+  font: 52px 'Great Vibes', cursive;
+  color: var(--pink);
+}
+
+.clue {
+  font: italic clamp(1.25rem, 4vw, 1.8rem) 'Playfair Display', serif;
+  color: #fff0f5;
+  line-height: 1.6;
+  max-width: 550px;
+  margin: 24px auto;
+}
+
+.secret {
+  display: inline-block;
+  border: 1px solid #f6dba855;
+  background: #f6dba80c;
+  border-radius: 14px;
+  padding: 12px 17px;
+  color: var(--gold);
+  font-size: 11px;
+  letter-spacing: .13em;
+  margin: 12px 0;
+}
+
+.countdown {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin: 25px auto;
+}
+
+.time {
+  min-width: 67px;
+  padding: 12px 8px;
+  border: 1px solid #f6c7d733;
+  border-radius: 15px;
+  background: #ffffff0b;
+}
+
+.time strong {
+  display: block;
+  font: 600 25px 'Playfair Display', serif;
+  color: #ffe0e9;
+}
+
+.time small {
+  font-size: 8px;
+  letter-spacing: .14em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+/* Birthday envelope */
+
+.envelope {
+  width: 142px;
+  height: 100px;
+  margin: 28px auto 18px;
+  position: relative;
+  filter: drop-shadow(0 12px 18px #0004);
+  cursor: pointer;
+  transition: transform .35s;
+}
+
+.envelope:hover {
+  transform: translateY(-5px) rotate(-2deg);
+}
+
+.envbody {
+  position: absolute;
+  inset: 18px 0 0;
+  background: #f6b9cd;
+  border-radius: 5px 5px 9px 9px;
+}
+
+.envbody:before, .envbody:after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  width: 0;
+  height: 0;
+  border-style: solid;
+}
+
+.envbody:before {
+  left: 0;
+  border-width: 60px 71px 0 0;
+  border-color: transparent #ed9db9 transparent transparent;
+}
+
+.envbody:after {
+  right: 0;
+  border-width: 60px 0 0 71px;
+  border-color: transparent transparent transparent #f4abc3;
+}
+
+.flap {
+  position: absolute;
+  top: 18px;
+  left: 0;
+  width: 0;
+  height: 0;
+  border-left: 71px solid transparent;
+  border-right: 71px solid transparent;
+  border-top: 58px solid #ffd4df;
+  transform-origin: top;
+  transition: transform .65s;
+  z-index: 2;
+}
+
+.seal {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  top: 43px;
+  transform: translateX(-50%);
+  font-size: 22px;
+  color: #a94e73;
+}
+
+.envelope.open .flap {
+  transform: rotateX(180deg);
+  z-index: 0;
+}
+
+/* Letter */
+
+.letter {
+  display: none;
+  text-align: left;
+  margin-top: 26px;
+  padding: clamp(20px, 5vw, 36px);
+  border-radius: 20px;
+  background: #fff8f3;
+  color: #4b3445;
+  box-shadow: inset 0 0 35px #f5dce3;
+}
+
+.letter.show {
+  display: block;
+  animation: enter .8s ease both;
+}
+
+.letter h2 {
+  font-size: clamp(2rem, 6vw, 2.8rem);
+  text-align: center;
+  color: #bd6687;
+  margin: 0 0 7px;
+}
+
+.letter .to {
+  text-align: center;
+  color: #a66a80;
+  font: italic 18px 'Playfair Display', serif;
+  margin: 0 0 22px;
+}
+
+.message {
+  white-space: pre-wrap;
+  font: 14px/1.95 'Playfair Display', serif;
+  color: #594353;
+}
+
+.signoff {
+  text-align: right;
+  margin-top: 23px;
+  color: #b45e80;
+  font: italic 27px 'Great Vibes', cursive;
+}
+
+footer {
+  text-align: center;
+  color: #bda9bd;
+  font-size: 9px;
+  letter-spacing: .17em;
+  padding: 10px 0 24px;
+}
+
+/* Floating hearts */
+
+.float {
+  position: fixed;
+  bottom: -40px;
+  z-index: 3;
+  pointer-events: none;
+  animation: rise linear forwards;
+  opacity: 0;
+}
+
+@keyframes rise {
+  0% {
+    transform: translateY(0) rotate(0);
+    opacity: 0;
+  }
+
+  12% { opacity: .8; }
+
+  100% {
+    transform: translateY(-110vh) rotate(40deg);
+    opacity: 0;
+  }
+}
+
+@media(max-width:480px) {
+  .top { font-size: 9px; }
+  .time { min-width: 0; flex: 1; }
+  .time strong { font-size: 22px; }
+  .card { border-radius: 23px; }
+  .small { font-size: 11px; }
+  .message { font-size: 13px; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *, *:before, *:after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="aurora"></div>
+
+<div class="wrap">
+
+  <div class="top">
+    <span>✧ Just for my BUBU</span>
+
+    <div class="progress">
+      <i class="dot active"></i>
+      <i class="dot"></i>
+      <i class="dot"></i>
+      <i class="dot"></i>
+      <i class="dot"></i>
+    </div>
+  </div>
+
+  <main>
+
+    <!-- PAGE 1: WELCOME -->
+
+    <section class="page active">
+
+      <div class="kicker">
+        A tiny surprise is waiting for you BUBU
+      </div>
+
+      <h1>
+        Hey,
+        <em>birthday girl.</em>
+      </h1>
+
+      <p class="small">
+        Before you see your birthday wish,
+        I need you to trust me for just a little while…
+      </p>
+
+      <div class="big-heart">♡</div>
+
+      <p class="script">
+        This is not an ordinary birthday.
+      </p>
+
+      <button class="btn" onclick="go(1)">
+        SABR NOT HOING… LET'S GO ↗
+      </button>
+
+    </section>
+
+
+    <!-- PAGE 2: MYSTERY -->
+
+    <section class="page">
+
+      <div class="kicker">
+        Chapter one · A little mystery
+      </div>
+
+      <div class="orbit">
+        <span>you ♡ me</span>
+      </div>
+
+      <h2>One tiny question…</h2>
+
+      <p class="clue">
+        Do you know what my favourite place
+        in the whole world is?
+      </p>
+
+      <p class="small">
+        It's not a city. It's not a country.
+        It's YOU and you bhaaki.
+      </p>
+
+      <button class="btn" onclick="go(2)">
+        AWWWWWW, CONTINUE ♡
+      </button>
+
+    </section>
+
+
+    <!-- PAGE 3: REVEAL -->
+
+    <section class="page">
+
+      <div class="kicker">
+        Chapter two · The big reveal is close
+      </div>
+
+      <h2>
+        Someone very special<br>
+        is turning
+        <span style="color:var(--pink);font-style:italic">
+          24.
+        </span>
+      </h2>
+
+      <p class="clue">
+        Four birthdays together…
+        and a million more memories
+        I still want to make with you.
+      </p>
+
+      <div class="secret">
+        ✦ HER NAME: GOGI BOGI ✦
+      </div>
+
+      <p class="small">
+        My favourite human.
+        My cutie pie. My BUBU.
+      </p>
+
+      <button class="btn" onclick="go(3)">
+        WAIT… THERE'S MORE? ✧
+      </button>
+
+    </section>
+
+
+    <!-- PAGE 4: COUNTDOWN -->
+
+    <section class="page">
+
+      <div class="kicker">
+        Chapter three · The final countdown
+      </div>
+
+      <h2>
+        It's almost<br>
+        <em style="color:var(--pink)">
+          your moment.
+        </em>
+      </h2>
+
+      <p class="small">
+        The clock is ticking, my love.
+        A new chapter, a new candle,
+        and the same two hearts.
+      </p>
+
+      <div class="countdown" id="countdown">
+
+        <div class="time">
+          <strong id="days">00</strong>
+          <small>Days</small>
+        </div>
+
+        <div class="time">
+          <strong id="hours">00</strong>
+          <small>Hours</small>
+        </div>
+
+        <div class="time">
+          <strong id="minutes">00</strong>
+          <small>Minutes</small>
+        </div>
+
+        <div class="time">
+          <strong id="seconds">00</strong>
+          <small>Seconds</small>
+        </div>
+
+      </div>
+
+      <div class="secret">
+        1 DECEMBER · 12:00 AM
+      </div>
+
+      <br>
+
+      <button class="btn" onclick="go(4)">
+        OPEN YOUR SURPRISE ♡
+      </button>
+
+    </section>
+
+
+    <!-- PAGE 5: THE LOVE LETTER -->
+
+    <section class="page">
+
+      <div class="kicker">
+        Just you, me, and these words
+      </div>
+
+      <h2>
+        One last thing,<br>
+        <em style="color:var(--pink)">
+          my Gogi.
+        </em>
+      </h2>
+
+      <p class="small">
+        I could write a thousand pages
+        and still not fit everything
+        I feel for you inside them.
+      </p>
+
+      <div class="envelope" id="envelope"
+           role="button" tabindex="0"
+           aria-label="Open your birthday letter">
+
+        <div class="envbody"></div>
+        <div class="flap"></div>
+        <div class="seal">♥</div>
+
+      </div>
+
+      <button class="btn" id="openBtn">
+        OPEN THE LETTER I WROTE FOR YOU
+      </button>
+
+      <article class="letter" id="letter">
+
+        <h2>Happiest Birthday, GOGI!</h2>
+
+        <p class="to">
+          My Bubu, my cutie pie, my everything ♡
+        </p>
+
+        <div class="message">Happiest birthday my GOGI, i love you so much and i am so much blessed to have you in my life. Muhnjo gogi aj jamooo ahhhh 24 saaalan jo thi wyo muhnjo cutie pie. I love you so much this is your 4th brithday with me and bhagwan kndo harn saji zindagi har birthday har khushi har dukh aun tosan ayin tun musan ghad disndey. I could not ask any better or anyone life partner as you. I love you just love you so much i know he words aun tokhe sajo saal chwndo ahyan but aun inhe kha wdheek k words npyo golhey sghan jeky muhnju feelings ayin tuhnji importance muhnji life describe kry sghan muhnjo zindagi jo most precious ayin most haseen hiso ahin tun muhnjo dhin tokhe shuru tho thy tohty khtm tho thy and i wish saji zindagi aun iyen hujan ayin tun muhn wat iyen hujin. I just want to say k i love you so much and aun tosan hikro dhin shadi kry tokhe pehnjy ghr wathi indm ayin saji zindagi tosan ghad guzaarndm. At the end i love you again and again and again my love bubu god bless you always ,and keep you with me. LOADS OF LOVE GOGS.</div>
+
+        <div class="signoff">
+          Forever yours, Gogs ♡
+        </div>
+
+      </article>
+
+      <p class="script" style="margin-top:30px">
+        I love you, Bubu. Always.
+      </p>
+
+    </section>
+
+  </main>
+
+  <footer>
+    MADE WITH ALL MY LOVE · FOR GOGI BOGI · ALWAYS YOUR GOGS
+  </footer>
+
+</div>
+
+
+<script>
+
+// PAGE NAVIGATION
+
+function go(n) {
+
+  document.querySelectorAll('.page').forEach((p, i) => {
+    p.classList.toggle('active', i === n);
+  });
+
+  document.querySelectorAll('.dot').forEach((d, i) => {
+    d.classList.toggle('active', i === n);
+  });
+
+  window.scrollTo({
+    top: 0,
+    behavior: 'smooth'
+  });
+
+  if (n === 4) {
+    confettiHearts(15);
+  }
+}
+
+
+// BIRTHDAY COUNTDOWN
+// Uses the visitor's local time.
+// December 1, 2026 at 12:00 AM.
+
+const birthday = new Date(2026, 11, 1, 0, 0, 0);
+
+function tick() {
+
+  const diff = birthday - Date.now();
+
+  if (diff <= 0) {
+
+    document.getElementById('countdown').innerHTML =
+      '<div class="time" style="padding:16px 20px">' +
+      '<strong style="font-size:20px">IT’S YOUR DAY, BUBU! ♡</strong>' +
+      '<small>HAPPY 24TH BIRTHDAY</small></div>';
+
+    return;
+  }
+
+  const vals = [
+    Math.floor(diff / 86400000),
+    Math.floor(diff % 86400000 / 3600000),
+    Math.floor(diff % 3600000 / 60000),
+    Math.floor(diff % 60000 / 1000)
+  ];
+
+  ['days', 'hours', 'minutes', 'seconds'].forEach((id, i) => {
+    document.getElementById(id).textContent =
+      String(vals[i]).padStart(2, '0');
+  });
+}
+
+tick();
+setInterval(tick, 1000);
+
+
+// OPEN BIRTHDAY LETTER
+
+const envelope = document.getElementById('envelope');
+const letter = document.getElementById('letter');
+const openBtn = document.getElementById('openBtn');
+
+function openLetter() {
+
+  envelope.classList.add('open');
+  letter.classList.add('show');
+
+  openBtn.textContent = 'A LITTLE PIECE OF MY HEART ♥';
+  openBtn.disabled = true;
+
+  setTimeout(() => {
+    letter.scrollIntoView({
+      behavior: 'smooth',
+      block: 'nearest'
+    });
+  }, 250);
+
+  confettiHearts(28);
+}
+
+openBtn.addEventListener('click', openLetter);
+envelope.addEventListener('click', openLetter);
+
+envelope.addEventListener('keydown', e => {
+
+  if (e.key === 'Enter' || e.key === ' ') {
+    e.preventDefault();
+    openLetter();
+  }
+
+});
+
+
+// FLOATING HEARTS AND SPARKLES
+
+function confettiHearts(count) {
+
+  for (let i = 0; i < count; i++) {
+
+    let e = document.createElement('span');
+
+    e.className = 'float';
+
+    e.textContent = ['♡', '♥', '✧', '💕'][
+      Math.floor(Math.random() * 4)
+    ];
+
+    e.style.left = (25 + Math.random() * 50) + 'vw';
+
+    e.style.fontSize = (14 + Math.random() * 18) + 'px';
+
+    e.style.color = ['#ffabc7', '#ffe0eb', '#f8dca7'][
+      Math.floor(Math.random() * 3)
+    ];
+
+    e.style.animationDuration = (5 + Math.random() * 5) + 's';
+
+    document.body.appendChild(e);
+
+    setTimeout(() => e.remove(), 11000);
+  }
+}
+
+setInterval(() => {
+
+  let e = document.createElement('span');
+
+  e.className = 'float';
+
+  e.textContent = ['♡', '✧', '♥'][
+    Math.floor(Math.random() * 3)
+  ];
+
+  e.style.left = Math.random() * 100 + 'vw';
+
+  e.style.fontSize = (12 + Math.random() * 16) + 'px';
+
+  e.style.color = '#ffbad0';
+
+  e.style.animationDuration = (9 + Math.random() * 7) + 's';
+
+  document.body.appendChild(e);
+
+  setTimeout(() => e.remove(), 17000);
+
+}, 1000);
+
+</script>
+
+</body>
+</html>
